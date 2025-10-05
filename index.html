@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="carousel">
+      <div class="slides">
+        <img src="images/block-a.jpg" alt="images" />
+        <img src="images/block-a.jpg" alt="images" />
+        <img src="images/block-a.jpg" alt="images" />
+        <img src="images/block-a.jpg" alt="images" />
+        <img src="images/block-a.jpg" alt="images" />
+        <img src="images/block-a.jpg" alt="images" />
+        <img src="images/block-a.jpg" alt="images" />
+      </div>
+
+      <div class="buttons">
+        <button id="prev">&#10094;</button>
+        <button id="next">&#10095;</button>
+      </div>
+
+      <div class="dots"></div>
+    </div>
+
+    <!-- <script>
+    const slidesContainer = document.querySelector('.slides');
+    const slides = document.querySelectorAll('.slides img');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsContainer = document.querySelector('.dots');
+
+    let counter = 1;
+    let interval;
+    const size = slides[0].clientWidth;
+
+    // Clone first and last slides for smooth infinite loop
+    const firstClone = slides[0].cloneNode(true);
+    const lastClone = slides[slides.length - 1].cloneNode(true);
+
+    slidesContainer.appendChild(firstClone);
+    slidesContainer.insertBefore(lastClone, slidesContainer.firstChild);
+
+    const allSlides = document.querySelectorAll('.slides img');
+    slidesContainer.style.transform = `translateX(${-size * counter}px)`;
+
+    // Create dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i + 1));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateDots() {
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[counter - 1]?.classList.add('active');
+    }
+
+    function goToSlide(n) {
+      counter = n;
+      slidesContainer.style.transition = 'transform 0.6s ease-in-out';
+      slidesContainer.style.transform = `translateX(${-size * counter}px)`;
+      updateDots();
+      resetInterval();
+    }
+
+    function nextSlide() {
+      if (counter >= allSlides.length - 1) return;
+      slidesContainer.style.transition = 'transform 0.6s ease-in-out';
+      counter++;
+      slidesContainer.style.transform = `translateX(${-size * counter}px)`;
+      updateDots();
+    }
+
+    function prevSlide() {
+      if (counter <= 0) return;
+      slidesContainer.style.transition = 'transform 0.6s ease-in-out';
+      counter--;
+      slidesContainer.style.transform = `translateX(${-size * counter}px)`;
+      updateDots();
+    }
+
+    slidesContainer.addEventListener('transitionend', () => {
+      if (allSlides[counter].isSameNode(firstClone)) {
+        slidesContainer.style.transition = 'none';
+        counter = 1;
+        slidesContainer.style.transform = `translateX(${-size * counter}px)`;
+      }
+      if (allSlides[counter].isSameNode(lastClone)) {
+        slidesContainer.style.transition = 'none';
+        counter = allSlides.length - 2;
+        slidesContainer.style.transform = `translateX(${-size * counter}px)`;
+      }
+    });
+
+    function startAutoSlide() {
+      interval = setInterval(() => {
+        nextSlide();
+      }, 4000);
+    }
+
+    function resetInterval() {
+      clearInterval(interval);
+      startAutoSlide();
+    }
+
+    next.addEventListener('click', () => {
+      nextSlide();
+      resetInterval();
+    });
+
+    prev.addEventListener('click', () => {
+      prevSlide();
+      resetInterval();
+    });
+
+    startAutoSlide();
+  </script> -->
+
+    <script>
+      const slidesContainer = document.querySelector(".slides");
+      const slides = document.querySelectorAll(".slides img");
+      const prev = document.getElementById("prev");
+      const next = document.getElementById("next");
+      const dotscontainer = document.querySelector(".dots");
+
+      let counter =1;
+      let interval;
+      const size = slides[0].clientWidth;
+    </script>
+  </body>
+</html>
